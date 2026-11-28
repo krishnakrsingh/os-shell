@@ -1,0 +1,4 @@
+shell,spawn_latency_ms,peak_rss_kb,pipeline_time_ms,pipeline_throughput_mbps,iterations
+os-shell,12.984,1683.3,125.172,399.5,100
+sh,4.290,1886.2,138.760,360.3,100
+bash,7.433,3590.0,140.978,354.7,100
