@@ -1,0 +1,13 @@
+# Build artifacts
+bin/
+build/
+*.o
+*.out
+
+# Temporary reference & local course files
+_base_ref/
+Capstone projects.docx
+
+# Python cache
+__pycache__/
+*.pyc
