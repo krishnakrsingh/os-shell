@@ -138,8 +138,16 @@ run_expect_contains "Normal" "Background job (sleep 1 &) returns promptly" \
 run_expect_contains "Normal" "ptree renders /proc hierarchy" \
     $'sleep 1 &\nptree' 'os-shell'
 
-run_expect_contains "Normal" "limit --cpu kills infinite CPU loop via SIGXCPU" \
-    'limit --cpu 1 sh -c "while :; do :; done"' 'killed by signal'
+total_count=$((total_count + 1))
+cpu_out="$(timeout 8 "$SHELL_BIN" -c 'limit --cpu 1 sh -c "while :; do :; done"' 2>&1)"
+cpu_rc=$?
+if [ "$cpu_rc" -eq 152 ] && printf '%s' "$cpu_out" | grep -qF -- 'signal 24'; then
+    printf "${GREEN}[PASS]${RESET} (%s) %s (rc=%d)\n" "Normal" "limit --cpu kills infinite CPU loop via SIGXCPU" "$cpu_rc"
+    pass_count=$((pass_count + 1))
+else
+    printf "${RED}[FAIL]${RESET} (%s) %s (rc=%d, out=%q)\n" "Normal" "limit --cpu kills infinite CPU loop via SIGXCPU" "$cpu_rc" "$cpu_out"
+    fail_count=$((fail_count + 1))
+fi
 
 run_expect_rc_nonzero "Normal" "limit --mem enforces RLIMIT_AS memory cap" \
     'limit --mem 8 dd if=/dev/zero of=/dev/null bs=16M count=1'

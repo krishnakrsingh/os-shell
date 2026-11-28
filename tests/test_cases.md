@@ -22,7 +22,7 @@ Automated Normal, Boundary, and Invalid input test cases implemented in [run_tes
 | N-14 | Normal | Single quotes literal `$` | `echo '$HOME'` | Prints literal `$HOME` without expansion | PASS |
 | N-15 | Normal | Background job (`&`) | `sleep 1 &` then `echo BG_IMMEDIATE` | Returns to prompt immediately; tracks job | PASS |
 | N-16 | Normal | `/proc` process tree | `sleep 1 &` then `ptree` | Renders ASCII process hierarchy rooted at `os-shell` | PASS |
-| N-17 | Normal | CPU sandbox (`limit --cpu`) | `limit --cpu 1 sh -c "while :; do :; done"` | Kernel sends `SIGXCPU`; reports killed by signal | PASS |
+| N-17 | Normal | CPU sandbox (`limit --cpu`) | `limit --cpu 1 sh -c "while :; do :; done"` | Kernel sends `SIGXCPU` (signal 24, `rc=152`); reports killed by signal 24 | PASS |
 | N-18 | Normal | Memory sandbox (`limit --mem`) | `limit --mem 8 dd if=/dev/zero of=/dev/null bs=16M count=1` | Fails allocation under `RLIMIT_AS` (`rc=139`) | PASS |
 | N-19 | Normal | Live kernel profiler | `profile on` then `/bin/true` | Emits `[exit: 0 \| wall: ... \| user: ... \| sys: ... \| ctx: ... \| pf: ...]` | PASS |
 

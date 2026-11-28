@@ -218,7 +218,7 @@ int builtin_limit(char **args) {
         reset_child_signals();
 
         if (cpu_sec > 0) {
-            struct rlimit rl = { (rlim_t)cpu_sec, (rlim_t)cpu_sec };
+            struct rlimit rl = { (rlim_t)cpu_sec, (rlim_t)(cpu_sec + 1) };
             if (setrlimit(RLIMIT_CPU, &rl) != 0) {
                 perror("setrlimit(RLIMIT_CPU)");
                 _exit(126);
