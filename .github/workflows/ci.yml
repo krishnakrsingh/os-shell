@@ -1,0 +1,43 @@
+name: os-shell CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  release-build-and-test:
+    name: Release Build (-Werror) & Test Suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y gcc make python3
+
+      - name: Compile with -Wall -Wextra -Werror
+        run: make clean && make
+
+      - name: Run 34-case automated test suite
+        run: make test
+
+  sanitizers-asan-ubsan:
+    name: ASan + UBSan Leak & UB Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y gcc make python3
+
+      - name: Compile debug build (-fsanitize=address,undefined)
+        run: make clean && make debug
+
+      - name: Run automated tests under ASan + UBSan
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: ./tests/run_tests.sh
